@@ -126,7 +126,7 @@ internal final class InboundPlaintextV2DecryptHandler: ChannelInboundHandler {
                     remotePeerInfo = try PeerID(marshaledPublicKey: exchangeMessage.pubkey.data)  //.serializedData())
                 }
 
-                guard remotePeerInfo!.id == exchangeMessage.id.bytes else {
+                guard remotePeerInfo!.id == [UInt8](exchangeMessage.id) else {
                     logger.error("Remote Peer ID isn't derived from their PublicKey. Closing connection.")
                     //self.channelSecuredCallback.succeed((false, nil))
                     self.channelSecuredCallback.fail(PlaintextErrors.invalidPeerIDExchange)
